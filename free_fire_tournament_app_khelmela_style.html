@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khelmela – Full Demo App</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
+body{background:#020617;color:#fff}
+.app{max-width:420px;margin:auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(90deg,#dc2626,#7c2d12);padding:16px;text-align:center;font-size:20px;font-weight:bold}
+.wallet{padding:10px;text-align:center;border-bottom:1px solid #1e293b;color:#facc15}
+main{flex:1;padding:14px}
+.card{border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{color:#22c55e;margin-bottom:6px}
+.info{font-size:14px;margin-bottom:4px;color:#e5e7eb}
+button{width:100%;padding:12px;background:#dc2626;border:none;border-radius:10px;color:#fff;font-size:15px;margin-top:8px}
+.secondary{background:#2563eb}
+input{width:100%;padding:10px;border-radius:8px;border:none;margin-top:6px}
+footer{display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #1e293b}
+footer div{font-size:13px;color:#cbd5f5}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header>🔥 Khelmela – Free Fire</header>
+<div class="wallet">Balance: ₹ <span id="bal">100</span></div>
+<main>
+
+<!-- LOGIN / REGISTER -->
+<div class="card" id="loginBox">
+<h3>Login / Register</h3>
+<input id="username" placeholder="Username">
+<input id="password" placeholder="Password">
+<button class="secondary" onclick="login()">Login</button>
+</div>
+
+<!-- MATCHES -->
+<div class="card hidden" id="matches">
+<h3>Solo Match</h3>
+<div class="info">Entry ₹20 | Prize ₹500</div>
+<button onclick="joinMatch('Solo',20)">Join</button>
+</div>
+
+<div class="card hidden" id="matches2">
+<h3>Squad Match</h3>
+<div class="info">Entry ₹80 | Prize ₹2000</div>
+<button onclick="joinMatch('Squad',80)">Join</button>
+</div>
+
+<!-- JOIN -->
+<div class="card hidden" id="joinBox">
+<h3>Join Match</h3>
+<input id="pname" placeholder="Player Name">
+<input id="ffid" placeholder="Free Fire ID">
+<button class="secondary" onclick="confirmJoin()">Confirm</button>
+</div>
+
+<!-- ROOM -->
+<div class="card hidden" id="roomBox">
+<h3>Room Details</h3>
+<div class="info">Room ID: 777888</div>
+<div class="info">Password: FFROOM</div>
+<button onclick="finishMatch()">Enter</button>
+</div>
+
+<!-- HISTORY -->
+<div class="card hidden" id="historyBox">
+<h3>Match History</h3>
+<ul id="history"></ul>
+</div>
+
+<!-- RESULT -->
+<div class="card hidden" id="resultBox">
+<h3>Match Result</h3>
+<div class="info" id="resultText"></div>
+<button onclick="hideAll()">OK</button>
+</div>
+
+<!-- ADD MONEY -->
+<div class="card hidden" id="addMoneyBox">
+<h3>Add Money</h3>
+<input id="amount" placeholder="Enter Amount">
+<button class="secondary" onclick="addMoney()">Add (Demo)</button>
+</div>
+</main>
+<footer>
+<div onclick="showHome()">Home</div>
+<div onclick="showHistory()">History</div>
+<div onclick="showAddMoney()">Wallet</div>
+<div onclick="showResult()">Result</div>
+</footer>
+</div>
+<script>
+let balance=100,fee=0,match="";
+let history=[];
+let logged=false;
+
+function login(){
+  if(username.value && password.value){
+    logged=true;
+    loginBox.classList.add('hidden');
+    matches.classList.remove('hidden');
+    matches2.classList.remove('hidden');
+  }
+}
+function joinMatch(m,f){if(balance<f){alert('Low Balance');return;}match=m;fee=f;joinBox.classList.remove('hidden');}
+function confirmJoin(){balance-=fee;bal.innerText=balance;history.push(match+' Joined');joinBox.classList.add('hidden');roomBox.classList.remove('hidden');}
+function finishMatch(){roomBox.classList.add('hidden');let win=fee*10;balance+=win;bal.innerText=balance;history.push(match+' Won ₹'+win);resultText.innerText=`${match} Match Won! Prize ₹${win}`;resultBox.classList.remove('hidden');}
+function showHistory(){hideAll();historyBox.classList.remove('hidden');history.innerHTML='';history.forEach(i=>history.innerHTML+=`<li>${i}</li>`)}
+function showAddMoney(){hideAll();addMoneyBox.classList.remove('hidden');}
+function addMoney(){let a=parseInt(amount.value);if(a>0){balance+=a;bal.innerText=balance;alert('Money Added (Demo)')}}
+function showResult(){hideAll();resultBox.classList.remove('hidden');}
+function showHome(){hideAll();matches.classList.remove('hidden');matches2.classList.remove('hidden');}
+function hideAll(){['joinBox','roomBox','historyBox','resultBox','addMoneyBox','matches','matches2'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+</script>
+</body>
+</html>
